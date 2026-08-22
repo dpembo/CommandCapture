@@ -1,0 +1,46 @@
+# CommandCapture
+#
+# Each entry under "captures" runs one console command on a schedule and
+# writes its captured output to a JSON file. Add as many as you like.
+#
+# Fields per capture:
+#   id          - unique name, used for /commandcapture run <id> and in log lines
+#   command     - the command to run, exactly as you'd type it in console (no leading /)
+#   file        - output path. Relative paths are resolved under
+#                 plugins/CommandCapture/. Absolute paths are used as-is.
+#   frequency   - optional. How often to run it, e.g. "30s", "5mins", "1h", "1 day".
+#                 If omitted, settings.default-frequency is used.
+#                 Set to "0s" to disable scheduling entirely (still runnable via
+#                 /commandcapture run <id> or on startup if enabled below).
+#
+# Accepted units: s/sec/secs/second/seconds, m/min/mins/minute/minutes,
+#                 h/hr/hrs/hour/hours, d/day/days. A bare number (no unit)
+#                 is treated as seconds.
+
+settings:
+  # Used by any capture that doesn't set its own frequency
+  default-frequency: "60s"
+
+  # Run every capture once immediately when the plugin enables/reloads,
+  # in addition to its normal schedule
+  run-on-startup: true
+
+  # Indent the JSON output for human readability. Turn off if something else
+  # is machine-parsing these files and you'd rather save the bytes.
+  pretty-print: true
+
+captures:
+  - id: list
+    command: "list"
+    file: "list.json"
+    frequency: "30s"
+
+  - id: tps
+    command: "tps"
+    file: "tps.json"
+    frequency: "5mins"
+
+  - id: plugins
+    command: "plugins"
+    file: "plugins.json"
+    frequency: "1h"
